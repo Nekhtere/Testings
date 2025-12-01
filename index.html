@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Selamat Ulang Tahun 💙</title>
+
+<style>
+:root{
+  --sky1:#cfeffd; --sky2:#87d6ff; --accent:#0b66ff;
+  --cloud:#ffffffaa;
+}
+html,body{
+  height:100%;margin:0;
+  font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto;
+}
+body{
+  background:linear-gradient(180deg,var(--sky1),var(--sky2));
+  overflow-x:hidden;color:#01304a
+}
+
+/* clouds */
+.sky{
+  position:relative;height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column
+}
+.cloud{
+  position:absolute;background:var(--cloud);
+  border-radius:50px;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,0.08));
+  animation:float 20s linear infinite
+}
+.cloud.c1{width:260px;height:80px;top:8%;left:-20%;animation-duration:28s}
+.cloud.c2{width:380px;height:110px;top:20%;right:-30%;animation-duration:36s}
+.cloud.c3{width:200px;height:60px;top:45%;left:-25%;animation-duration:22s}
+@keyframes float{
+  0%{transform:translateX(-40vw)}
+  50%{transform:translateX(40vw)}
+  100%{transform:translateX(-40vw)}
+}
+
+/* stage */
+.stage{z-index:2;text-align:center;padding:36px}
+h1{font-size:48px;margin:12px 0 6px;color:#01304a;text-shadow:0 2px 0 rgba(255,255,255,0.6)}
+p.lead{margin:0 0 18px;font-size:18px;opacity:.9}
+
+/* ducks */
+.ducks{
+  position:relative;height:180px;
+  display:flex;gap:18px;align-items:center;justify-content:center;margin-top:20px
+}
+.duck{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(180deg,#fff27a,#ffd24d);
+  position:relative;box-shadow:0 8px 18px rgba(0,0,0,0.12);
+  animation:swim 6s ease-in-out infinite
+}
+.duck:before,.duck:after{
+  content:'';position:absolute;border-radius:50%
+}
+.duck:before{
+  width:40px;height:28px;background:#ffb84d;
+  right:-10px;top:22px;transform:rotate(-20deg)
+}
+.duck:after{
+  width:20px;height:20px;background:#111;
+  left:18px;top:22px;border-radius:50%
+}
+.duck.d2{transform:scale(.9);animation-duration:7s}
+.duck.d3{transform:scale(.8);animation-duration:5.5s}
+@keyframes swim{
+  0%{transform:translateX(-20px) rotate(-3deg)}
+  50%{transform:translateX(20px) rotate(3deg)}
+  100%{transform:translateX(-20px) rotate(-3deg)}
+}
+
+/* card */
+.card{
+  background:rgba(255,255,255,0.85);padding:22px;border-radius:18px;
+  max-width:780px;margin:18px auto;
+  box-shadow:0 12px 30px rgba(0,20,60,0.12)
+}
+.controls{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap
+}
+.btn{
+  background:var(--accent);color:#fff;padding:10px 16px;
+  border-radius:12px;border:none;cursor:pointer;font-weight:600;
+  text-decoration:none;display:inline-block
+}
+.btn.ghost{
+  background:transparent;color:var(--accent);
+  box-shadow:inset 0 0 0 2px rgba(11,102,255,0.12)
+}
+
+/* responsive */
+@media (max-width:600px){
+  h1{font-size:30px}
+  .duck{width:60px;height:60px}
+}
+</style>
+</head>
+
+<body>
+<div class="sky">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+
+  <div class="stage">
+    <div class="card">
+      
+      <h1>Selamat Ulang Tahun, Adeee Sayanggggg! 🎂💙</h1>
+      <p class="lead">Semoga jadi anak yang sholeh bagi orang tua dan bisa mengangkat derajat juga yahh sayanggg, emmm pokoknya abang sangat bertimakasih ada adee sayangggg makasih udah selalu ada selama inih sayangggg makasihhh banyak sayangggg, Jannn lupa buka kenangannyah sayangggg hihihiihihihi 🦆✨</p>
+
+      <div class="ducks" aria-hidden>
+        <div class="duck d1"></div>
+        <div class="duck d2"></div>
+        <div class="duck d3"></div>
+      </div>
+        <a href="kenangan.html" class="btn ghost"> Kenangan</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<audio id="bgMusic" src="music.mp3"></audio>
+
+<script>
+document.getElementById("playMusicBtn").onclick = function(){
+  let audio = document.getElementById("bgMusic");
+  audio.play();
+};
+</script>
+
+</body>
+</html>
